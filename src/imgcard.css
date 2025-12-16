@@ -1,0 +1,54 @@
+/* Make card look like a mobile app component */
+.mobileCard {
+  width: 95%;
+  margin: 12px auto;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.mobileCard:active {
+  transform: scale(0.98); /* Touch click effect */
+}
+
+/* Mobile image styling */
+.mobileImage {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Title styling */
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Description styling */
+.cardDesc {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Button row */
+.cardActions {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .mobileImage {
+    height: 250px;
+  }
+
+  .cardTitle {
+    font-size: 1rem;
+  }
+
+  .cardDesc {
+    font-size: 0.85rem;
+  }
+}
