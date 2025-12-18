@@ -1,23 +1,45 @@
 import ProgressBar from 'react-bootstrap/ProgressBar';
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 
 function ContextualExample() {
   return (
-    <div style={{paddingLeft:100}}>
-        <br />
-        <br />
-        
-      VIVO<ProgressBar variant="success" now={40}  />
-      <br />
-      OPPO<ProgressBar variant="info" now={20} />
-      <br />
-      SAMSUNG <ProgressBar variant="warning" now={60} />
-      <br />
-      IPHONE
-      <ProgressBar variant="danger" now={80} />
-      <br />
-      <br />
+    <section className="py-5">
+      <Container>
 
-    </div>
+        <Row className="justify-content-center">
+          <Col xs={12} md={8} lg={6}>
+
+            <h4 className="mb-4 text-center fw-bold">
+              Brand Popularity
+            </h4>
+
+            <div className="mb-3">
+              <strong>VIVO</strong>
+              <ProgressBar variant="success" now={40} />
+            </div>
+
+            <div className="mb-3">
+              <strong>OPPO</strong>
+              <ProgressBar variant="info" now={20} />
+            </div>
+
+            <div className="mb-3">
+              <strong>SAMSUNG</strong>
+              <ProgressBar variant="warning" now={60} />
+            </div>
+
+            <div className="mb-3">
+              <strong>IPHONE</strong>
+              <ProgressBar variant="danger" now={80} />
+            </div>
+
+          </Col>
+        </Row>
+
+      </Container>
+    </section>
   );
 }
 

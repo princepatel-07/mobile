@@ -13,7 +13,6 @@ import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
 
-// Pages array
 const pages = [
   { label: 'Shop All', href: '/shop' },
   { label: 'About', href: '#about' },
@@ -21,44 +20,26 @@ const pages = [
   { label: 'Contact', href: '#contact' },
 ];
 
-// User settings
 const settings = ['Profile', 'Sign in', 'Logout'];
 
 function Header() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
 
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
-  };
-
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
-  };
-
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
-  };
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-
   return (
     <AppBar position="static">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          {/* Desktop Logo */}
+
+          {/* Logo Desktop */}
           <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
           <Typography
             variant="h6"
-            noWrap
             component="a"
             href="/"
             sx={{
-              mr: 2,
               display: { xs: 'none', md: 'flex' },
-              fontFamily: 'monospace',
+              mr: 2,
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
@@ -68,58 +49,46 @@ function Header() {
             MOBILE SHOP
           </Typography>
 
-          {/* Mobile Menu Icon */}
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+          {/* Mobile Menu */}
+          <Box sx={{ display: { xs: 'flex', md: 'none' }, flexGrow: 1 }}>
             <IconButton
               size="large"
-              aria-label="menu"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
               color="inherit"
+              onClick={(e) => setAnchorElNav(e.currentTarget)}
             >
               <MenuIcon />
             </IconButton>
 
-            {/* Mobile Menu List */}
             <Menu
-              id="menu-appbar"
               anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
               open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
+              onClose={() => setAnchorElNav(null)}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'left' }}
             >
               {pages.map((page) => (
-                <MenuItem key={page.label} onClick={handleCloseNavMenu}>
-                  <Typography textAlign="center">
-                    <a href={page.href} style={{ textDecoration: 'none', color: 'inherit' }}>
-                      {page.label}
-                    </a>
+                <MenuItem key={page.label} onClick={() => setAnchorElNav(null)}>
+                  <Typography
+                    component="a"
+                    href={page.href}
+                    sx={{ textDecoration: 'none', color: 'inherit' }}
+                  >
+                    {page.label}
                   </Typography>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
 
-          {/* Mobile Logo */}
+          {/* Logo Mobile */}
           <AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
           <Typography
-            variant="h5"
-            noWrap
+            variant="h6"
             component="a"
             href="/"
             sx={{
-              flexGrow: 1,
               display: { xs: 'flex', md: 'none' },
-              fontFamily: 'monospace',
+              flexGrow: 1,
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
@@ -129,57 +98,48 @@ function Header() {
             LOGO
           </Typography>
 
-          {/* Desktop Menu (Centered) */}
+          {/* Desktop Menu */}
           <Box
             sx={{
-              flexGrow: 1,
               display: { xs: 'none', md: 'flex' },
+              flexGrow: 1,
               justifyContent: 'center',
             }}
           >
             {pages.map((page) => (
               <Button
                 key={page.label}
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: 'white', display: 'block' }}
                 href={page.href}
+                sx={{ color: 'white', mx: 1 }}
               >
                 {page.label}
               </Button>
             ))}
           </Box>
 
-          {/* User Menu */}
-          <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="User" />
+          {/* User Avatar */}
+          <Box>
+            <Tooltip title="Account">
+              <IconButton onClick={(e) => setAnchorElUser(e.currentTarget)}>
+                <Avatar />
               </IconButton>
             </Tooltip>
 
             <Menu
-              sx={{ mt: '45px' }}
-              id="menu-appbar"
               anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
               open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
+              onClose={() => setAnchorElUser(null)}
+              anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
             >
               {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography textAlign="center">{setting}</Typography>
+                <MenuItem key={setting} onClick={() => setAnchorElUser(null)}>
+                  {setting}
                 </MenuItem>
               ))}
             </Menu>
           </Box>
+
         </Toolbar>
       </Container>
     </AppBar>

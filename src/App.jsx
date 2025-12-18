@@ -3,7 +3,7 @@ import Header from './component/header';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Home from './home';
 import ImageCard from "./ImageCard";
-// import CustomImageList from "./CustomImageList";
+
 import About from './About';
 import ContextualExample from './ContextualExample';
 import Footer from './component/footer';
@@ -20,9 +20,7 @@ const App = () => {
       <About/>
     <ImageCard/>
     <GroupExample/>
-    {/* <CustomImageList /> */}
     <ContextualExample />
-    
     <Footer/>
     </div>
   )
